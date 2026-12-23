@@ -1,0 +1,50 @@
+:root{--bg:#121212;--surface:#1e1e1e;--card:#2a2a2a;--line:#444;--text:#fff;--muted:#aaa;--impostor:#7f1d1d;--hot:#ffc9c9;--display:'Hanken Grotesk',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:1.0625rem/1.6 'Hanken Grotesk',system-ui,sans-serif;overflow-x:hidden}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--surface);padding:.5rem;z-index:2}
+h1,h2{font-family:var(--display);line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(2.7rem,7vw,5rem)}
+h2{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:2rem}
+nav,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;padding-block:1.25rem}
+nav ul{display:flex;gap:1.5rem;list-style:none}nav ul a{text-decoration:none;display:block;padding-block:.5rem}nav ul a:hover{color:var(--text)}
+.brand{display:flex;align-items:center;gap:.6rem;font:800 1.15rem var(--display);text-decoration:none}
+section{padding-block:clamp(3.5rem,9vw,7rem);scroll-margin-top:1rem}
+.hero{display:grid;gap:3rem;align-items:center}
+.lead{font-size:1.25rem;color:var(--muted);max-width:32ch;margin-block:1.5rem 2rem}
+.small{font-size:.9rem;color:var(--muted);margin-top:.9rem}
+.button{display:inline-block;background:#fff;color:#111;border:0;border-radius:18px;padding:1.05rem 2.6rem;font:800 1.05rem var(--display);text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.button:hover{transform:translateY(-3px);background:#ddd}
+.button:disabled{background:var(--card);color:var(--muted);cursor:default;transform:none}
+.tagline{font-weight:600;margin-top:1.5rem}.tagline+.lead{margin-top:.5rem}
+.duo{display:flex;justify-content:center;align-items:center;padding-block:1.5rem}
+.duo .phone{width:min(230px,46vw)}
+.duo .phone:first-child{transform:rotate(-7deg);margin-right:-2.5rem}
+.duo .phone:last-child{transform:rotate(5deg) translateY(1.5rem);z-index:1}
+.players{display:flex;align-items:center;justify-content:center;gap:clamp(.5rem,1.6vw,1rem);height:56px;margin-bottom:1.5rem}
+.players i{width:8px;height:100%;border-radius:99px;background:var(--text);animation:beat 1.8s ease-in-out infinite alternate}
+.players .odd{background:#ff8a8a;animation-duration:1.15s}
+@keyframes beat{from{transform:scaleY(.18)}to{transform:scaleY(.85)}}
+.steps{display:grid;gap:2.5rem 1.5rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));list-style:none;counter-reset:s}
+.steps li{counter-increment:s}
+.art{display:flex;gap:.4rem;justify-content:center;align-items:center;height:130px;background:var(--surface);border-radius:20px;margin-bottom:1rem}
+.art b{font-size:.75rem;background:var(--bg);border-radius:10px;padding:.8rem .4rem;color:var(--text)}
+.art .hot{color:#fff;background:var(--impostor)}
+h3{font-size:1.2rem}h3::before{content:counter(s) ". ";color:var(--text)}
+.steps p,dd{color:var(--muted)}
+.win{display:grid;gap:1rem;margin-top:3rem;border-top:1px solid var(--line);padding-top:1.5rem}
+.split dl>div{border-top:1px solid var(--line);padding-block:1.4rem}
+dt{font:800 1.5rem var(--display)}
+.shots{display:flex;flex-wrap:wrap;justify-content:center;gap:2.5rem 1.75rem;list-style:none}.shots li{text-align:center;color:var(--muted)}.shots p{margin-top:.75rem}
+.phone{width:min(250px,72vw);justify-self:center;background:#121212;border:8px solid #000;border-radius:38px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.phone img{display:block;width:100%;height:auto}
+.cta{background:var(--impostor);border-radius:36px;padding:clamp(2.5rem,6vw,5rem) 1.25rem;text-align:center}
+.cta h2{margin-bottom:1rem}.cta .button{margin-top:1.5rem}.cta .small{color:var(--hot)}.cta .button:disabled{background:#121212;color:#fff}
+footer{color:var(--muted);justify-content:flex-start;gap:1.5rem;border-top:1px solid var(--line)}
+@media(min-width:800px){.hero{grid-template-columns:1.25fr .75fr;min-height:80vh}.win{grid-template-columns:1fr 1fr}.split{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}}
+@supports(animation-timeline:view()){.reveal{animation:in linear both;animation-timeline:view();animation-range:entry 0% entry 60%}}
+@keyframes in{from{opacity:0;transform:translateY(24px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
